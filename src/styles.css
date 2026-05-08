@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f5f1ea;
+  background: #0d0d0d;
+  font-family: Inter, system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(180deg, rgba(13, 13, 13, 0.85), #0d0d0d),
+    #0d0d0d;
+}
+
+::selection {
+  background: rgba(200, 164, 106, 0.35);
+  color: #f5f1ea;
+}
+
+@layer components {
+  .section {
+    @apply relative py-24 sm:py-32;
+  }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.34em] text-gold;
+  }
+
+  .section-title {
+    @apply mt-4 font-display text-[clamp(3.4rem,8vw,7.4rem)] font-semibold uppercase leading-[0.86] text-paper;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center border border-gold bg-gold px-7 py-4 text-xs font-semibold uppercase tracking-[0.26em] text-ink transition duration-300 hover:-translate-y-1 hover:bg-paper hover:shadow-gold;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center border border-paper/25 px-7 py-4 text-xs font-semibold uppercase tracking-[0.26em] text-paper transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold;
+  }
+
+  .ramen-card {
+    @apply h-full overflow-hidden border border-line bg-[#111] shadow-ember transition duration-500 hover:-translate-y-2 hover:border-gold/45;
+  }
+
+  .gallery-frame {
+    @apply relative overflow-hidden border border-line bg-black shadow-gold;
+  }
+
+  .gallery-note {
+    @apply relative overflow-hidden shadow-gold;
+  }
+
+  .feature-block {
+    @apply h-full bg-ink p-7 transition duration-300 hover:bg-[#131211] sm:p-8;
+  }
+
+  .footer-heading {
+    @apply text-xs uppercase tracking-[0.28em] text-gold;
+  }
+
+  .footer-link {
+    @apply text-sm uppercase tracking-[0.16em] text-muted transition hover:text-gold;
+  }
+
+  .social-link {
+    @apply grid h-11 w-11 place-items-center border border-line text-xs font-semibold tracking-[0.18em] text-muted transition hover:border-gold hover:text-gold;
+  }
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: #c8a46a;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(245, 241, 234, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 241, 234, 0.018) 1px, transparent 1px);
+  background-size: 92px 92px;
+  mask-image: linear-gradient(90deg, #000, transparent 68%);
+}
+
+.steam {
+  position: absolute;
+  z-index: 8;
+  width: 180px;
+  height: 420px;
+  pointer-events: none;
+  filter: blur(18px);
+  background: linear-gradient(180deg, transparent, rgba(245, 241, 234, 0.16), transparent);
+  border-radius: 999px;
+  opacity: 0.34;
+  animation: steam-rise 9s ease-in-out infinite;
+}
+
+.steam-one {
+  right: 19%;
+  bottom: 15%;
+}
+
+.steam-two {
+  right: 31%;
+  bottom: 19%;
+  animation-delay: -3s;
+  transform: scaleX(0.72);
+}
+
+.steam-three {
+  right: 10%;
+  bottom: 25%;
+  animation-delay: -5.8s;
+  transform: scaleX(0.58);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 820ms ease,
+    transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.parallax-image {
+  transform: translateY(-6%);
+  animation: slow-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scaleX(0.65);
+  }
+  30% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-26px, -170px, 0) scaleX(1.08);
+  }
+}
+
+@keyframes slow-drift {
+  from {
+    transform: translateY(-7%) scale(1.02);
+  }
+  to {
+    transform: translateY(-13%) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero img {
+    object-position: 68% center;
+  }
+
+  .steam {
+    right: 4%;
+    width: 110px;
+  }
+}

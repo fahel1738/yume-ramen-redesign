@@ -24,17 +24,19 @@ const ramen = [
 export default function SignatureRamen() {
   return (
     <section id="menu" className="section bg-ink">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Handmade. Authentic. Unforgettable.</p>
           <h2 className="section-title">Signature Ramen</h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+        <div className="mt-11 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent sm:mt-14" />
+
+        <div className="mt-10 grid gap-5 sm:mt-14 md:grid-cols-3 lg:gap-6">
           {ramen.map((item, index) => (
             <Reveal key={item.name} delay={index * 120}>
               <article className="ramen-card group">
-                <div className="relative h-80 overflow-hidden">
+                <div className="relative h-72 overflow-hidden sm:h-80">
                   <img
                     src="/images/ramen-hero.png"
                     alt={`${item.name} bowl`}
@@ -45,9 +47,9 @@ export default function SignatureRamen() {
                     {item.price}
                   </div>
                 </div>
-                <div className="p-7">
-                  <h3 className="font-display text-4xl text-paper">{item.name}</h3>
-                  <p className="mt-4 leading-7 text-muted">{item.description}</p>
+                <div className="p-6 sm:p-7">
+                  <h3 className="font-display text-[2rem] leading-none text-paper sm:text-4xl">{item.name}</h3>
+                  <p className="mt-4 text-[0.96rem] leading-7 text-muted">{item.description}</p>
                 </div>
               </article>
             </Reveal>

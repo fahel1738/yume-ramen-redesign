@@ -1,6 +1,29 @@
-# Yume Ramen Landing Page
+# Yume Ramen — Digital Experience Concept
 
-Premium cinematic landing page for Yume Ramen, a modern Japanese ramen restaurant in Zurich.
+Conceptual hospitality website exploring a modern cinematic interpretation of Japanese ramen culture in Zürich.
+
+Built as a premium immersive experience focused on:
+- atmosphere
+- editorial composition
+- cinematic motion
+- refined typography
+- sensory digital storytelling
+
+## Creative Direction
+
+Inspired by:
+- contemporary Tokyo hospitality
+- warm cinematic lighting
+- tactile materiality
+- Japanese minimalism
+- luxury editorial websites
+
+The experience combines:
+- slow transitions
+- layered imagery
+- immersive fullscreen sections
+- subtle motion systems
+- atmospheric composition
 
 ## Stack
 
@@ -8,18 +31,14 @@ Premium cinematic landing page for Yume Ramen, a modern Japanese ramen restauran
 - Vite
 - TypeScript
 - Tailwind CSS
+- Framer Motion
 
-## Run
+## Development
 
 ```bash
 npm install
 npm run dev
-```
 
-## Build
+Notes
 
-```bash
-npm run build
-```
-
-The custom generated image assets are stored in `public/images`.
+This project is part of an ongoing exploration into luxury hospitality web experiences and cinematic digital storytelling.
